@@ -1,0 +1,53 @@
+# Voice Profile Template
+# Copy this file to voices/<your-profile-name>.yaml and customize it.
+# Or use /voice create to build one interactively.
+
+name: "My Voice"
+
+# Tone: 3-5 adjectives describing how you sound
+tone: conversational, knowledgeable, direct
+
+# Perspective: first (I/me), second (you/your), third (they/one)
+perspective: first person
+
+# Who are you writing for?
+audience: mid-senior professionals in tech
+
+vocabulary:
+  # Words and phrases you naturally use
+  prefer:
+    - ship
+    - build
+    - trade-off
+    - in practice
+    - the reality is
+
+  # Words and phrases to never use
+  avoid:
+    - synergy
+    - disrupt
+    - game-changing
+    - innovative
+    - delve
+    - landscape
+    - at the end of the day
+    - it goes without saying
+
+# How do your sentences flow?
+sentence_style: >
+  Mix of short punchy sentences and medium-length ones.
+  Occasional fragments for emphasis. Rarely longer than 25 words.
+
+# How do you typically open a piece?
+hooks: provocative questions, contrarian statements, personal anecdotes
+
+# Paragraph structure
+paragraph_style: >
+  Short paragraphs, 2-4 sentences max. One idea per paragraph.
+  Occasional single-sentence paragraphs for emphasis.
+
+# Reference files in references/ to use as style examples
+# The /voice analyze command can add these automatically
+examples: []
+  # - references/my-best-linkedin-post.md
+  # - references/favorite-newsletter-issue.md
