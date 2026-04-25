@@ -22,25 +22,25 @@ New-Item -ItemType Directory -Path $commandsDir -Force | Out-Null
 Get-ChildItem "$ScriptDir\commands\*.md" | ForEach-Object {
     Copy-Item $_.FullName -Destination $commandsDir
 }
-Write-Host "  ✓ 15 custom commands installed" -ForegroundColor Green
+Write-Host "  [OK] 15 custom commands installed" -ForegroundColor Green
 
 if ($Mode -eq "full") {
     Write-Host "Deploying full configuration..."
 
     # CLAUDE.md
     Copy-Item "$ScriptDir\full\CLAUDE.md" -Destination "$Target\CLAUDE.md"
-    Write-Host "  ✓ CLAUDE.md (content creation conventions)" -ForegroundColor Green
+    Write-Host "  [OK] CLAUDE.md (content creation conventions)" -ForegroundColor Green
 
     # Settings
     Copy-Item "$ScriptDir\full\.claude\settings.json" -Destination "$Target\.claude\settings.json"
-    Write-Host "  ✓ .claude\settings.json (permissions)" -ForegroundColor Green
+    Write-Host "  [OK] .claude\settings.json (permissions)" -ForegroundColor Green
 
     # Rules
     $rulesDir = Join-Path $Target ".claude\rules"
     New-Item -ItemType Directory -Path $rulesDir -Force | Out-Null
     Copy-Item "$ScriptDir\full\.claude\rules\content.md" -Destination "$rulesDir\content.md"
     Copy-Item "$ScriptDir\full\.claude\rules\short-form.md" -Destination "$rulesDir\short-form.md"
-    Write-Host "  ✓ .claude\rules\ (content + short-form writing rules)" -ForegroundColor Green
+    Write-Host "  [OK] .claude\rules\ (content + short-form writing rules)" -ForegroundColor Green
 
     # Voice profile template
     $voicesDir = Join-Path $Target "voices"
@@ -48,9 +48,9 @@ if ($Mode -eq "full") {
     $defaultVoice = Join-Path $voicesDir "default.yaml"
     if (-not (Test-Path $defaultVoice)) {
         Copy-Item "$ScriptDir\full\templates\voice-profile.yaml" -Destination $defaultVoice
-        Write-Host "  ✓ voices\default.yaml (starter voice profile)" -ForegroundColor Green
+        Write-Host "  [OK] voices\default.yaml (starter voice profile)" -ForegroundColor Green
     } else {
-        Write-Host "  — voices\default.yaml already exists, skipping" -ForegroundColor Yellow
+        Write-Host "  - voices\default.yaml already exists, skipping" -ForegroundColor Yellow
     }
 
     # References
@@ -59,9 +59,9 @@ if ($Mode -eq "full") {
     $refsReadme = Join-Path $refsDir "README.md"
     if (-not (Test-Path $refsReadme)) {
         Copy-Item "$ScriptDir\full\references\README.md" -Destination $refsReadme
-        Write-Host "  ✓ references\README.md (instructions)" -ForegroundColor Green
+        Write-Host "  [OK] references\README.md (instructions)" -ForegroundColor Green
     } else {
-        Write-Host "  — references\README.md already exists, skipping" -ForegroundColor Yellow
+        Write-Host "  - references\README.md already exists, skipping" -ForegroundColor Yellow
     }
 
     # Templates
@@ -71,9 +71,9 @@ if ($Mode -eq "full") {
         $templatePath = Join-Path $templatesDir $template
         if (-not (Test-Path $templatePath)) {
             Copy-Item "$ScriptDir\full\templates\$template" -Destination $templatePath
-            Write-Host "  ✓ templates\$template" -ForegroundColor Green
+            Write-Host "  [OK] templates\$template" -ForegroundColor Green
         } else {
-            Write-Host "  — templates\$template already exists, skipping" -ForegroundColor Yellow
+            Write-Host "  - templates\$template already exists, skipping" -ForegroundColor Yellow
         }
     }
 
@@ -85,16 +85,16 @@ if ($Mode -eq "full") {
     foreach ($dir in $dirs) {
         New-Item -ItemType Directory -Path (Join-Path $Target $dir) -Force | Out-Null
     }
-    Write-Host "  ✓ Created directories: content/{linkedin,substack,medium,short-form}/ drafts/ research/ briefs/ series/" -ForegroundColor Green
+    Write-Host "  [OK] Created directories: content/linkedin, substack, medium, short-form; drafts/ research/ briefs/ series/" -ForegroundColor Green
 
 } elseif ($Mode -eq "portable") {
-    Write-Host "Portable mode — commands only. Done."
+    Write-Host "Portable mode - commands only. Done."
 }
 
 Write-Host ""
 Write-Host "Deployment complete. Open your project and run: claude" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "Quick start:"
-Write-Host "  /voice create        — Set up your writing voice"
-Write-Host "  /ideate              — Brainstorm content ideas"
-Write-Host "  /draft <topic>       — Start writing"
+Write-Host "  /voice create        - Set up your writing voice"
+Write-Host "  /ideate              - Brainstorm content ideas"
+Write-Host "  /draft <topic>       - Start writing"

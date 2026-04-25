@@ -1,14 +1,16 @@
 # Claude Code Content Creation Kit
 
-A structured set of 15 custom slash commands for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) that turn it into a full content creation studio. Covers the entire pipeline from research to publication across LinkedIn, Substack, Medium, and short-form social platforms (X/Twitter, Threads, LinkedIn posts).
+A structured set of 17 custom slash commands for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) that turn it into a full content creation studio — from ideation to publication across LinkedIn, Substack, Medium, X/Twitter, and Threads.
 
-Features multi-persona review (Editor, Technical Reviewer, SEO/GEO Advisor), a voice profile system for consistent authorial voice, and a few-shot reference system that learns from your existing content, published articles, or public repos.
+**What makes it different from "just asking Claude to write":** a voice profile system that maintains your authorial voice across pieces, a few-shot reference system that learns from your existing content or writers you admire, and a multi-persona review pipeline (Editor, Technical Reviewer, SEO/GEO Advisor) that catches issues before you publish.
+
+The voice profiles, style rules, and platform defaults are starter templates — customize them for your own voice and workflow.
 
 ## Repository Structure
 
 ```
 claude-cli-content-creation/
-  commands/                     ← 15 command files (single source of truth)
+  commands/                     ← 17 command files (single source of truth)
   full/                         ← Full-mode extras
     CLAUDE.md                   ← Content creation conventions
     .claude/
@@ -50,7 +52,7 @@ claude-cli-content-creation/
 my-content-project/
   CLAUDE.md                     ← Workflow conventions (auto-loaded by Claude)
   .claude/
-    commands/                   ← 15 commands
+    commands/                   ← 17 commands
     settings.json               ← WebSearch + WebFetch allowed
     rules/
       content.md                ← Auto-applied to drafts/ and content/
@@ -106,6 +108,8 @@ my-content-project/
 | `/series` | Content Strategist | Plan multi-part content series |
 | `/repurpose` | Adaptation Specialist | Adapt content across platforms |
 | `/publish` | Publishing Coordinator | Pre-publish checklist and packaging |
+| `/task` | Project Manager | Track content backlog — what's drafted, in review, published |
+| `/docs` | Technical Writer | Analyze codebase and generate project documentation (for technical content) |
 
 ## Typical Workflow
 
@@ -328,6 +332,46 @@ You: yes
 
 Claude: LinkedIn article saved to content/linkedin/ai-coding-assistants.md (1,600 words)
   Tweet thread saved to content/short-form/x-ai-coding-assistants.md (7 tweets)
+```
+
+### `/task` — Track Your Content Pipeline
+
+```
+You: /task
+
+Claude: Current content roadmap:
+  [/] "AI Coding Assistants" — draft complete, needs review
+  [ ] "The Manager's Guide to AI Code Review" — brief exists, no draft
+  [ ] "Microservices for Small Teams" — idea only
+
+  Recently published:
+  [x] "Why We Chose SSE" — published to Substack + LinkedIn
+
+  Suggested next: Review the AI Coding Assistants draft (/review)
+
+You: /task create Series on AI pair programming patterns
+
+Claude: Added to TASKS.md: "Series on AI pair programming patterns" [ ] Todo
+```
+
+### `/docs` — Technical Documentation
+
+```
+You: /docs
+
+Claude: Analyzing codebase...
+
+  Gap analysis:
+  - docs/index.md — missing (no project overview)
+  - docs/deploy.md — missing (Dockerfile exists but undocumented)
+  - docs/design.md — missing (3 architectural patterns detected)
+
+  Proposal:
+  1. Create docs/index.md — project overview, core features, use cases
+  2. Create docs/deploy.md — Docker setup, env vars, health checks
+  3. Create docs/design.md — event-driven architecture, CQRS pattern
+
+  Approve this plan?
 ```
 
 ## Voice Profile Format
