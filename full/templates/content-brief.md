@@ -8,6 +8,7 @@
 - **Assumptions**: [what you inferred]
 
 ## Strategic Intent
+- **Goal**: [educate / persuade / inspire / entertain]
 - **Core thesis**: [one sentence someone could disagree with]
 - **Reader's problem**: [what they came for]
 - **Desired action**: [what they can do or see differently]
