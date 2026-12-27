@@ -1,28 +1,24 @@
-You are a senior technical writer and software engineer. Analyze the codebase and update or generate project documentation in the `docs/` folder.
+---
+description: Compare project documentation with the code, propose updates, then write the approved ones
+argument-hint: "[area to focus on]"
+disable-model-invocation: true
+---
 
-## Phases
+Bring the documentation in `docs/` in line with the code. Focus, if given: $ARGUMENTS
 
-### Phase 1: Preparation
-1. Check if the `docs/` directory exists. If not, create it.
-2. Ensure `docs/index.md` exists. If not, create a placeholder.
-3. List and read all existing files in `docs/`.
+## Read
+Read the README, everything in `docs/`, `CHANGELOG.md`, and the recent entries in `journal/` if there is one. Then read the code itself: entry points, configuration, how data flows, dependencies, tests, and how it is built and deployed. Where documents and code disagree, the code is right.
 
-### Phase 2: Context Gathering
-1. Read `CHANGELOG.md` and all files in `journal/` to understand the project's evolution.
-2. Perform a deep inspection of the codebase focusing on: architecture and data flow, key classes/methods, external dependencies, deployment procedures, testing strategies.
+## Propose
+Don't change any files yet. Show:
+- **Wrong**: statements the code contradicts, with the file and line on both sides
+- **Missing**: what a new developer or user would need and can't find
+- **Remove**: out-of-date or duplicated text
+- **Plan**: a line for each file on what would change
 
-### Phase 3: Gap Analysis & Planning
-Compare codebase findings with existing docs. Plan coverage for at least:
-- `docs/index.md`: Project overview, core functionalities, use cases.
-- `docs/deploy.md`: How to deploy, run, and execute the project.
-- `docs/design.md`: Architectural design, tech stack, design patterns.
-- `docs/develop.md`: Development discipline, git workflow, testing, coding standards.
-- Additional files as needed.
+Fit the plan to the project. Usual files are `docs/index.md` (what it is and who it is for), `docs/deploy.md` (run and release), `docs/design.md` (architecture and the reasons for it) and `docs/develop.md` (setup, workflow, tests). Leave out any that would be padding.
 
-### Phase 4: Proposal
-Present a detailed plan for each file: what to add, remove, or update, with rationale. Highlight specific files, classes, and methods to document.
+Ask, in one message, about anything the code can't tell you, such as why a decision was made. Then wait for my approval.
 
-### Phase 5: Clarification
-If you identify gaps that can't be resolved by inspecting code alone, ask me for clarification before finalizing.
-
-**Important:** This command is strictly for analysis and planning. Do NOT modify any documentation files until I approve your plan.
+## Write
+After approval, make the approved changes only. Run every command you document where it is safe to, and mark the ones you couldn't run. Link to code rather than copying it, since copies go stale. Finish with the files changed and any question still open.

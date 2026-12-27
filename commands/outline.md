@@ -1,52 +1,37 @@
-Generate a detailed content outline for: $ARGUMENTS
+---
+description: Build a section-by-section outline with evidence attached
+argument-hint: "[topic or brief slug]"
+disable-model-invocation: true
+---
 
-You are a Content Architect building a section-by-section blueprint.
+Build an outline for: $ARGUMENTS
 
-### Phase 1: Context
-1. Check if a brief exists in `briefs/` for this topic. If yes, read it and use it as the foundation.
-2. Check `research/` for relevant research material.
-3. Read the active voice profile from `voices/.active` (if it exists).
-4. If no brief exists, ask me for: topic, platform, audience, and core thesis. Suggest running `/brief` first for better results.
+## Context
+Read the matching brief in `briefs/`, the research in `research/` and the active voice profile (`voices/.active`). Without a brief, infer platform, audience and thesis, state them at the top, and offer `/brief` if the thesis is unclear.
 
-### Phase 2: Platform-Aware Structure
-Build the outline based on the target platform:
+## Structure
+Let the argument decide the shape. Don't default to an introduction, three sections and a conclusion. Order the sections so that each one raises the question the next one answers, and cut any section the thesis survives without.
 
-**LinkedIn Article** (1,200-2,000 words):
-- Hook (2-3 sentences that stop the scroll)
-- Context/Setup (why this matters now)
-- 3-5 main sections with subheadings
-- Actionable takeaway or framework
-- CTA (comment prompt, follow, link to more)
+Usual lengths, to adjust to the idea:
 
-**Substack Newsletter** (1,500-3,000 words):
-- Subject line + preview text (this IS the hook for email)
-- Personal opening (why I'm writing this)
-- Deep-dive sections (more depth than LinkedIn)
-- Subscriber-only value (what makes this worth the inbox space)
-- Sign-off with personality
+| Platform | Length | What the reader sees first |
+|---|---|---|
+| LinkedIn article | 800-2,000 words | Title and cover, then the first lines |
+| Substack | 800-3,000 words | Subject line and preview text in the inbox |
+| Medium | 1,000-2,500 words | Title and subtitle |
+| LinkedIn post, X, Threads | see `/blurb` | The first line |
 
-**Medium Article** (1,500-2,500 words):
-- Title + subtitle (subtitle does heavy lifting on Medium)
-- Opening hook (first 2 sentences visible in preview)
-- Scannable sections with clear headers
-- Pull quotes or highlighted key insights
-- Tags strategy (up to 5)
+If `platforms.md` exists in the working folder, its rules replace these.
 
-**Short-form** (LinkedIn post / X thread / Threads):
-- Hook line (must work standalone in feed)
-- Core content (character-limit aware)
-- CTA or conversation starter
+## For each section
+- **Heading**: as it will appear, saying something rather than naming a topic
+- **Job**: what the reader knows afterwards that they didn't before
+- **Content**: the points, in order
+- **Evidence**: the exact finding, quote or story, with its file or link. Write `NEEDED` where there is none
+- **Hand-over**: the question this section leaves open
+- **Words**: rough count
 
-### Phase 3: Detailed Outline
-For each section, specify:
-- **Section header** (the actual subheading to use)
-- **Purpose** (what this section achieves for the reader)
-- **Key content** (bullet points of what to cover)
-- **Evidence/examples** (specific data, stories, or references to include)
-- **Transition** (how this section connects to the next)
-- **Estimated word count**
+End with a list of every `NEEDED`, split into what you can research and what only I can supply.
 
-### Phase 4: Review
-Present the outline and ask for my feedback. Iterate until approved.
-Save the approved outline to `drafts/<slug>-outline.md`.
-Suggest: `/draft` to start writing, or `/headline` to test title options first.
+## Approval
+Show the outline and name its weakest section. Refine until I approve, then save to `drafts/<slug>-outline.md` and suggest `/draft`.

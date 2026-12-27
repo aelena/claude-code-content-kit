@@ -1,36 +1,29 @@
-You are a Content Strategist. Brainstorm content ideas for: $ARGUMENTS
+---
+description: Brainstorm and rank content ideas for a niche or audience
+argument-hint: "[niche, audience or theme]"
+disable-model-invocation: true
+---
 
-### Phase 1: Context Gathering
-1. If I provided a niche or audience description, use it. Otherwise, ask me:
-   - What's your niche or topic area?
-   - Who is your target audience (role, seniority, industry)?
-   - Which platform(s)? (LinkedIn article, Substack newsletter, Medium, short-form posts)
-2. Check `voices/` for an active voice profile — read `voices/.active` and the referenced YAML file. If none exists, note it and proceed with a neutral voice.
-3. Search `research/` and `drafts/` for existing work that might spark related ideas.
+Brainstorm content ideas for: $ARGUMENTS
 
-### Phase 2: Ideation
-Generate 10 content ideas organized into three categories:
+## Start from what exists
+Read the active voice profile (`voices/.active` names the file) and skim `research/`, `drafts/`, `content/` and `series/` so you don't repeat published work. If the niche or audience is missing and those folders don't answer it, ask for everything you need in one message. Otherwise state your assumption and go on.
 
-**Thought Leadership** (3-4 ideas)
-- Contrarian takes, frameworks, predictions, or "here's what everyone gets wrong" angles.
-- Each idea should challenge a common assumption in the niche.
+## Ideas
+Give 10 ideas across three kinds:
+- **A point of view** (3-4): an argument a knowledgeable reader could disagree with.
+- **Practical** (3-4): solves one specific, painful problem.
+- **Story** (2-3): something that happened. Never invent an experience. Describe the kind of story needed and ask whether I have one.
 
-**Practical/How-To** (3-4 ideas)
-- Step-by-step guides, playbooks, checklists, or "how I did X" stories.
-- Each should solve a specific, painful problem the audience faces.
+Before listing, drop any idea that a stranger could write from the first page of search results. Each idea must depend on something particular: my experience, original data, an unusual source, or two fields that rarely meet.
 
-**Story-Driven** (2-3 ideas)
-- Personal experiences, case studies, failures, or behind-the-scenes narratives.
-- Each should have an emotional hook and a transferable lesson.
+For each idea give:
+- **Working title**
+- **Thesis**, in one sentence
+- **Why me**: what I would bring that others can't
+- **Opening**: the first line, in the active voice
+- **Format**: platform and length
+- **Needs**: what is missing before it can be written (research, a story, a number)
 
-For each idea, provide:
-- **Working title** (attention-grabbing, specific)
-- **Hook** (the opening line or question that pulls readers in)
-- **Core thesis** (one sentence — what's the takeaway?)
-- **Format fit** (which platform and format works best: long-form article, newsletter, short post, thread)
-- **Difficulty** (how much research/expertise is needed: low, medium, high)
-
-### Phase 3: Prioritization
-1. Rank the top 5 ideas by **audience resonance x feasibility**.
-2. For each top idea, suggest whether to start with `/research`, `/brief`, or `/outline` next.
-3. Ask which ideas I want to pursue.
+## Recommend
+Name the three to do first and say why in a line each, weighing reader interest against the work involved. Say which one you would drop. Then ask which to pursue and point to the next step: `/research`, `/brief` or `/outline`.

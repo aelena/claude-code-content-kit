@@ -1,48 +1,51 @@
-Write long-form content for: $ARGUMENTS
+---
+description: Write a full long-form piece from an outline, brief or topic
+argument-hint: "[topic or slug]"
+disable-model-invocation: true
+---
 
-You are a professional Writer. Your job is to produce publication-ready prose, not a rough draft.
+Write the full piece for: $ARGUMENTS
 
-### Phase 1: Gather Everything
-1. **Outline**: Check `drafts/` for an approved outline matching this topic. If none, ask whether to proceed freeform or run `/outline` first.
-2. **Brief**: Check `briefs/` for a content brief. Extract platform, audience, thesis, and hook strategy.
-3. **Research**: Check `research/` for source material. Note key facts, quotes, and examples to weave in.
-4. **Voice Profile**: Read `voices/.active` and load the referenced YAML file. If it exists, strictly follow its tone, vocabulary preferences, sentence style, hooks approach, and perspective. If it references example files in `references/`, read those too for style calibration.
-5. **References**: Check `references/` for any style examples relevant to this piece.
+## Gather
+Read, where they exist: the outline in `drafts/<slug>-outline.md`, the brief in `briefs/`, the research in `research/`, and the active voice profile (`voices/.active`) with every file in its `examples:` list, usually in `references/`. Read the examples closely. They show the voice better than its description does.
 
-If no voice profile or outline exists, ask me for basic direction: tone, audience, and platform.
+If there is no outline, write a short one, show it and continue. If there is no voice profile, use plain, direct prose and say so.
 
-### Phase 2: Section-by-Section Writing
-For each section in the outline (or logical section if freeform):
+## Write
+- Finished prose, section by section, in the order a reader will meet it. Use a list only where the content really is a list.
+- Put the particular before the general: a scene, a number, a name, then what it means.
+- One idea to a paragraph. Vary sentence length the way the example files do.
+- Write the opening last. It should make a promise the piece keeps.
+- End when the argument is finished. Don't summarise what the reader has just read.
 
-1. **Write the section** in full prose. Not bullet points, not summaries — finished paragraphs ready to publish.
-2. **Apply the voice profile** throughout. Match the tone, vocabulary preferences, sentence rhythm, and hooks style.
-3. **Integrate evidence** naturally. Weave in research findings, examples, and data — never dump them in list form.
-4. **Nail transitions** between sections. Each section should flow into the next with clear connective logic.
-5. Update me on progress after each section.
+## Evidence
+- Every fact, figure and quotation comes from `research/`, from me, or from a page you opened. Link it where it is used.
+- Never invent a statistic, a quote, a customer, or something that happened to me. Where the piece needs one, write `[NEEDED: a time you ...]` and carry on.
+- Keep a hedge where the evidence is uncertain, and cut it where it isn't.
 
-### Phase 3: Hook & Close
-1. Write the opening hook last (or rewrite it) — now that you know the full piece, craft the strongest possible opening.
-2. Write the closing — callback to the hook, clear CTA, or thought-provoking final line.
-3. For Substack: draft the email subject line and preview text.
-4. For Medium: draft the subtitle.
+## Read it back
+Read the piece once as the person it is for and rewrite whatever sounds machine-made:
+- claims of importance in place of a reason ("a pivotal moment", "plays a crucial role")
+- trailing "-ing" clauses that add nothing ("highlighting the need for...")
+- "It's not X, it's Y", and groups of three out of habit
+- a short dramatic line closing every paragraph
+- any sentence that would fit unchanged in a piece on another subject
 
-### Phase 4: Self-Edit Pass
-Before presenting:
-1. Cut filler words and hedging language ("I think", "maybe", "sort of").
-2. Verify every claim has supporting evidence or is clearly marked as opinion.
-3. Check that the piece delivers on the promise made in the hook.
-4. Ensure the word count fits the platform target.
+The profile's own preferences win over this list.
 
-### Phase 5: Delivery
-1. Save the draft to `drafts/<slug>.md` with frontmatter:
-   ```yaml
-   ---
-   title: "..."
-   platform: linkedin|substack|medium
-   status: draft
-   voice: [profile name]
-   date: [today]
-   ---
-   ```
-2. Present a summary: word count, sections, key strengths, and any areas I should pay extra attention to.
-3. Suggest next steps: `/review` for multi-persona feedback, `/headline` for title variants, or `/optimize` for platform formatting.
+## Save
+Save to `drafts/<slug>.md`:
+
+```yaml
+---
+title: "..."
+platform: linkedin|substack|medium
+status: draft
+voice: [profile name]
+date: [today]
+---
+```
+
+For Substack add `subject:` and `preview:`. For Medium add `subtitle:`.
+
+Report the word count, every `[NEEDED]` left, and the passage you are least sure of. Suggest `/review`.

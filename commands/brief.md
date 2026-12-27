@@ -1,51 +1,55 @@
-Create a structured content brief for: $ARGUMENTS
+---
+description: Turn a topic or idea into a one-page content brief
+argument-hint: "[topic, idea or research slug]"
+disable-model-invocation: true
+---
 
-You are a Content Strategist building a production-ready brief that will guide the writing process.
+Create a content brief for: $ARGUMENTS
 
-### Phase 1: Inputs
-1. If I provided a topic or idea, use it. If not, check `research/` for recent research and ask what I'd like to write about.
-2. Read the active voice profile from `voices/.active` (if it exists).
-3. Ask me to confirm or provide:
-   - **Target platform**: LinkedIn article, Substack newsletter, Medium, or short-form (X/Threads/LinkedIn post)
-   - **Target audience**: Who specifically is reading this?
-   - **Goal**: What should the reader do, feel, or understand after reading?
+## Inputs
+Read the active voice profile (`voices/.active`), anything on this topic in `research/`, and any related plan in `series/`. With no topic given, list recent research and ask which to use.
 
-### Phase 2: Brief Creation
-Generate a content brief and save it to `briefs/<slug>.md` with these sections:
+Work out platform, audience and goal from those. Ask, in a single message, only for what you can't infer. Mark the rest as assumptions in the brief so I can correct them.
+
+## Write the brief
+Save to `briefs/<slug>.md`. Briefs made from the older template still work.
 
 ```markdown
 # Content Brief: [Title]
 
 ## Meta
-- **Platform**: [LinkedIn Article / Substack / Medium / Short-form]
-- **Target word count**: [based on platform norms]
-- **Audience**: [specific role, seniority, pain points]
-- **Voice profile**: [active profile name or "default"]
+- **Platform**:
+- **Target word count**: [what the idea needs, within the platform's range]
+- **Audience**: [one specific reader and what they already know]
+- **Voice profile**: [name or "none"]
+- **Assumptions**: [what you inferred]
 
 ## Strategic Intent
-- **Goal**: [educate / persuade / inspire / entertain]
-- **Reader's problem**: [what pain point or question does this address?]
-- **Core thesis**: [one sentence — the single takeaway]
-- **Desired action**: [what should the reader do after reading?]
+- **Core thesis**: [one sentence someone could disagree with]
+- **Reader's problem**: [what they came for]
+- **Desired action**: [what they can do or see differently]
+- **What only this piece has**: [experience, data, source or connection]
 
 ## Content Architecture
-- **Hook strategy**: [question / bold claim / story / statistic]
-- **Key points** (3-5):
-  1. [point + supporting evidence or example]
+- **Hook strategy**: [the scene, fact or question to start from]
+- **Key points**:
+  1. [point, with a link to the evidence or NEEDED]
   2. ...
-- **Counterargument**: [the strongest objection and how to address it]
-- **Closing strategy**: [CTA / reflection / callback to hook / open question]
+- **Counterargument**: [the strongest objection, and the honest answer to it]
+- **Closing strategy**: [where the reader is left]
 
 ## SEO & Discovery
-- **Primary keyword/phrase**: [main search term]
-- **Secondary keywords**: [2-3 related terms]
-- **Hashtags** (if applicable): [3-5 relevant tags]
+- **What readers would search for**: [their phrasing, in plain language]
+- **Hashtags**: [only if the platform uses them]
 
-## References
-- [Link to any research in research/]
-- [Any reference materials to use as style examples]
+## References & Sources
+- [research, reference material, earlier pieces]
+
+## Still needed from me
+- [stories, numbers, permissions]
 ```
 
-### Phase 3: Approval
-Present the brief and ask for my feedback. Refine until approved.
-Suggest next step: `/outline` to build the detailed structure, or `/draft` to start writing directly.
+If "What only this piece has" is empty, say so plainly and suggest how to fill it. That is the most common reason a piece turns out generic.
+
+## Approval
+Show the thesis, the key points and the gaps. Refine until I approve, then suggest `/outline`, or `/draft` for a short piece.

@@ -1,57 +1,38 @@
-Generate short-form promotional content: $ARGUMENTS
+---
+description: Write short posts for LinkedIn, X or Threads from a draft or an idea
+argument-hint: "[draft or topic] [platform]"
+disable-model-invocation: true
+---
 
-You are a Copywriter specializing in high-engagement short-form content for social platforms.
+Write short posts for: $ARGUMENTS
 
-### Phase 1: Context
-1. Determine the source:
-   - If I reference an existing draft (e.g., "blurb for my SSE article"), read it from `drafts/`.
-   - If I provide a standalone topic, work from that directly.
-2. Determine the target platform(s). If not specified, ask:
-   - **LinkedIn post** (max ~3,000 chars, but first 2 lines are everything)
-   - **X/Twitter** (single tweet: 280 chars, or thread: 3-7 tweets)
-   - **Threads** (500 chars per post, more conversational)
-3. Read the active voice profile from `voices/.active` if it exists.
+## Context
+If I name a draft, read it from `drafts/` or `content/`. Read the active voice profile (`voices/.active`) and its examples. If no platform is named, write for LinkedIn and say so.
 
-### Phase 2: Generate Variants
-For each target platform, generate **3 variants** with different hook strategies:
+Pick one idea. A post that tries to summarise an article usually says nothing, so choose the single point most worth having even for someone who never clicks.
 
-**Variant A — Question Hook**
-Opens with a provocative question that the audience can't scroll past.
+## Three variants
+Make them differ in substance, not just in the first line. For example:
+- **A, the claim**: the point stated outright, then the reason
+- **B, the detail**: one number, moment or example, and what it shows
+- **C, the question or the story**: a question you can partly answer, or something that really happened to me. If I haven't given you a story, write `[NEEDED: ...]`. Never make one up.
 
-**Variant B — Bold Statement**
-Opens with a contrarian or surprising claim.
+Each variant has to be complete, true to the source and in my voice. The first line must make sense alone, since it is often all people see.
 
-**Variant C — Story/Personal**
-Opens with a micro-story or personal observation.
+Write plain text. These platforms show Markdown asterisks as asterisks, so use line breaks for structure. End where the thought ends. Ask a question only if I would want to read the answers.
 
-For each variant:
-- Write the complete post, fully formatted for the platform.
-- Bold the hook line.
-- Include line breaks strategically (mobile reading).
-- Add a CTA (comment prompt, link, follow).
-- Include hashtags where appropriate (LinkedIn: 3-5, X: 1-2, Threads: 0-2).
-- Show character count.
+## Limits
+If `platforms.md` exists in the working folder, use its rules instead.
 
-### Platform-Specific Rules
+| Platform | Limit | Notes |
+|---|---|---|
+| LinkedIn post | 3,000 characters | A link in the text costs some reach. Offer a version with the link in the first comment |
+| X | 280 characters a post on a free account | Use a thread only if each post earns its place |
+| Threads | 500 characters a post | More conversational |
 
-**LinkedIn Post:**
-- First 2 lines must hook — they're visible before "...see more"
-- Use single-line paragraphs with whitespace between them
-- End with a question or clear CTA to drive comments
-- Avoid external links in the post body (kills reach) — put links in comments
+Hashtags are optional everywhere. Use a few specific ones or none.
 
-**X/Twitter:**
-- Single tweet: 280 chars max, every word must earn its place
-- Thread: First tweet is the hook, last tweet is the CTA, middle tweets deliver value
-- Use thread numbering (1/7, 2/7...) for clarity
+Show the character count for each variant, counted with a tool, not estimated.
 
-**Threads:**
-- 500 chars per post, more casual and conversational than LinkedIn
-- Emojis are more acceptable here
-- Reply-chain format for longer content
-
-### Phase 3: Selection
-Present all variants. Ask which I prefer, or whether to mix elements from multiple variants.
-Save the chosen version(s) to `content/short-form/<platform>-<slug>.md`.
-
-If this was derived from a long-form piece, suggest: `/repurpose` for adapting to additional platforms.
+## Choose
+Recommend one and say why. When I have chosen or mixed, save it to `content/short-form/<platform>-<slug>.md`. Suggest `/repurpose` for other formats.

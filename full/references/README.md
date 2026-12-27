@@ -23,6 +23,8 @@ Reads matching files from the repo and analyzes writing patterns across them.
 
 References can be linked to voice profiles. When writing commands run, they read linked references for style calibration.
 
+Link your own writing. For someone else's, add the technique to the profile rather than the file, so the voice stays yours.
+
 To link: use `/reference add <file>` and say yes when asked to link to a voice profile, or manually add the file path to the `examples:` list in your voice profile YAML.
 
 ## Files in This Directory

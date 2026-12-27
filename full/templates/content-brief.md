@@ -1,30 +1,32 @@
 # Content Brief: [Title]
 
 ## Meta
-- **Platform**: [LinkedIn Article / Substack / Medium / Short-form]
-- **Target word count**: [e.g., 1,500]
-- **Audience**: [who specifically reads this?]
-- **Voice profile**: [name of active profile]
+- **Platform**:
+- **Target word count**: [what the idea needs, within the platform's range]
+- **Audience**: [one specific reader and what they already know]
+- **Voice profile**: [name or "none"]
+- **Assumptions**: [what you inferred]
 
 ## Strategic Intent
-- **Goal**: [educate / persuade / inspire / entertain]
-- **Reader's problem**: [what pain point or question does this address?]
-- **Core thesis**: [one sentence — the single takeaway]
-- **Desired action**: [what should the reader do after reading?]
+- **Core thesis**: [one sentence someone could disagree with]
+- **Reader's problem**: [what they came for]
+- **Desired action**: [what they can do or see differently]
+- **What only this piece has**: [experience, data, source or connection]
 
 ## Content Architecture
-- **Hook strategy**: [question / bold claim / story / statistic]
+- **Hook strategy**: [the scene, fact or question to start from]
 - **Key points**:
-  1. [point + supporting evidence]
-  2. [point + supporting evidence]
-  3. [point + supporting evidence]
-- **Counterargument**: [strongest objection + how to address it]
-- **Closing strategy**: [CTA / reflection / callback to hook / open question]
+  1. [point, with a link to the evidence or NEEDED]
+  2. ...
+- **Counterargument**: [the strongest objection, and the honest answer to it]
+- **Closing strategy**: [where the reader is left]
 
 ## SEO & Discovery
-- **Primary keyword**: [main search term]
-- **Secondary keywords**: [2-3 related terms]
-- **Hashtags**: [3-5 if applicable]
+- **What readers would search for**: [their phrasing, in plain language]
+- **Hashtags**: [only if the platform uses them]
 
 ## References & Sources
-- [link to research, reference materials, or prior content]
+- [research, reference material, earlier pieces]
+
+## Still needed from me
+- [stories, numbers, permissions]

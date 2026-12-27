@@ -7,7 +7,7 @@ usage() {
     echo "Usage: deploy.sh <portable|full> <target-directory>"
     echo ""
     echo "Modes:"
-    echo "  portable  — Just the 15 custom commands (.claude/commands/)"
+    echo "  portable  — Just the 17 custom commands (.claude/commands/)"
     echo "  full      — Commands + CLAUDE.md + rules + voice templates + directory structure"
     echo ""
     echo "Examples:"
@@ -33,7 +33,7 @@ fi
 echo "Deploying commands to $TARGET/.claude/commands/"
 mkdir -p "$TARGET/.claude/commands"
 cp "$SCRIPT_DIR"/commands/*.md "$TARGET/.claude/commands/"
-echo "  ✓ 15 custom commands installed"
+echo "  ✓ 17 custom commands installed"
 
 if [[ "$MODE" == "full" ]]; then
     echo "Deploying full configuration..."
@@ -57,6 +57,10 @@ if [[ "$MODE" == "full" ]]; then
     if [[ ! -f "$TARGET/voices/default.yaml" ]]; then
         cp "$SCRIPT_DIR/full/templates/voice-profile.yaml" "$TARGET/voices/default.yaml"
         echo "  ✓ voices/default.yaml (starter voice profile)"
+        if [[ ! -f "$TARGET/voices/.active" ]]; then
+            echo "default.yaml" > "$TARGET/voices/.active"
+            echo "  ✓ voices/.active (default.yaml is the active voice)"
+        fi
     else
         echo "  — voices/default.yaml already exists, skipping"
     fi

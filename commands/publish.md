@@ -1,79 +1,64 @@
-Run the final pre-publish checklist for: $ARGUMENTS
+---
+description: Run the last checks and assemble a ready-to-paste publishing package
+argument-hint: "[file or title]"
+disable-model-invocation: true
+---
 
-You are a **Publishing Coordinator** running the last quality gate before content goes live.
+Final check before publishing: $ARGUMENTS
 
-### Phase 1: Load Content
-1. Read the content from `content/` or `drafts/`. If not specified, list recent files and ask.
-2. Identify the target platform from frontmatter.
-3. Read the active voice profile for consistency verification.
+This prepares a package. It does not post anything.
 
-### Phase 2: Pre-Publish Checklist
-Run through every item. Report pass/fail for each.
+## Load
+Read the piece from `content/` or `drafts/`, its review report, and the active voice profile (`voices/.active`). If no file is named, list recent ones and ask.
 
-**Content Quality**
-- [ ] Hook is compelling — would you stop scrolling? (Read the first 2 lines aloud)
-- [ ] Core thesis is clear — can you state the takeaway in one sentence?
-- [ ] Every section delivers value — no filler paragraphs
-- [ ] Closing has a clear CTA or satisfying conclusion
-- [ ] Consistent voice throughout — no tonal shifts
-- [ ] Word count is appropriate for the platform
+## Blockers
+Any of these stops publication:
+- a `[NEEDED]` marker, placeholder or note to self still in the text
+- a figure, quote or claim about a real person without a source that you have opened
+- something told as my experience that I haven't confirmed
+- a quotation that doesn't match its source word for word, or a long passage of someone else's work
+- a link that fails or goes to the wrong place
+- private information: client names, internal figures, addresses
+- a critical finding in the review that is still open
 
-**Factual Accuracy**
-- [ ] All claims are supported by evidence or clearly marked as opinion
-- [ ] Statistics are sourced and current
-- [ ] Code examples (if any) are correct and tested
-- [ ] No outdated information
+Test them. Open the links, search the text for the markers, compare the quotes.
 
-**Formatting & Readability**
-- [ ] No paragraphs longer than 4 lines (mobile-friendly)
-- [ ] Headers are descriptive and scannable
-- [ ] Bold/italic used for emphasis, not decoration
-- [ ] No broken links
-- [ ] No orphaned formatting (unclosed bold, stray markdown)
+## AI disclosure
+Tell me which rules apply to the platform, and leave the wording and the decision to me. If `platforms.md` exists, use its rules. As of December 2026:
+- **Medium** [asks for a label](https://help.medium.com/hc/en-us/articles/22576852947223-Artificial-Intelligence-AI-content-policy) within the first two paragraphs on stories that use AI assistance. Stories mostly written by AI can't go behind its paywall, even when labelled. Outlining, spelling and fact-checking help don't count.
+- **Substack** lets readers scan a post for AI-written text.
+- **Elsewhere**: look up the current rule.
 
-**SEO & Discovery**
-- [ ] Primary keyword in title, first 100 words, and conclusion
-- [ ] Meta description prepared (155 chars)
-- [ ] Hashtags ready (if platform uses them)
-- [ ] Preview text / subtitle ready
+## Worth fixing
+List these, but they don't block:
+- the first two lines, read as a stranger would see them in a feed or inbox
+- the title keeps its promise
+- paragraphs that look like a wall of text on a phone
+- subtitle, preview text, description, tags and image alt text
 
-**Platform-Specific**
-- [ ] **LinkedIn**: No external links in body, first-comment strategy planned
-- [ ] **Substack**: Subject line + preview text finalized, paywall placement decided
-- [ ] **Medium**: Subtitle written, 5 tags selected, reading time appropriate
+Propose each fix as finished text. Apply the mechanical ones and ask about the rest.
 
-### Phase 3: Final Fixes
-For any failed items:
-1. Explain what's wrong.
-2. Propose a specific fix.
-3. Ask for approval and apply.
-
-### Phase 4: Publishing Package
-Generate a ready-to-publish package:
+## Package
+Save to `content/<platform>/<slug>-publish.md`:
 
 ```markdown
 # Publishing Package: [Title]
+**Platform**:
+**Status**: READY / BLOCKED: [reason]
 
-## Platform: [target]
-## Status: READY / BLOCKED (if critical issues remain)
+## Content
+[final text, formatted for pasting into the platform]
 
-### Content
-[Full content, formatted and ready to copy-paste into the platform]
+## Details
+- Title / subtitle or preview:
+- Description:
+- Tags:
+- Image and alt text:
+- AI disclosure: [the rule, and the wording if I want one]
 
-### Metadata
-- Title: ...
-- Subtitle/Preview: ...
-- Meta description: ...
-- Tags/Hashtags: ...
-- Scheduled date: [suggest optimal posting time for the platform]
-
-### Promotion Plan
-- Short-form blurb(s) to post alongside (link to content/short-form/ if they exist)
-- Cross-posting targets (other platforms to share on)
-- Best time to post: [platform-specific recommendation]
+## Promotion
+- Posts to go with it: [files in content/short-form/]
+- Where else it could go, and what would need to change
 ```
 
-Save the package to `content/<platform>/<slug>-publish.md`.
-Update frontmatter status to `ready`.
-
-Report: "This piece is ready to publish" or list remaining blockers.
+Suggest a time to post only from my own past results. General "best time to post" advice is weak. Set `status: ready` only when nothing blocks. Say "ready to publish", or list what is left.

@@ -1,48 +1,40 @@
-Plan a multi-part content series: $ARGUMENTS
+---
+description: Plan a multi-part series where every part stands on its own
+argument-hint: "[topic]"
+disable-model-invocation: true
+---
 
-You are a **Content Strategist** designing a series that builds audience momentum over multiple publications.
+Plan a series on: $ARGUMENTS
 
-### Phase 1: Series Concept
-1. If I provided a topic, use it. Otherwise, check `research/` for deep topics that warrant multiple pieces, and suggest options.
-2. Ask me to confirm:
-   - **Series theme**: The overarching topic or narrative arc.
-   - **Target platform(s)**: LinkedIn, Substack, Medium, or cross-platform.
-   - **Number of parts**: Suggest 3-7 based on topic depth. Ask for my preference.
-   - **Publishing cadence**: Weekly, biweekly, or custom schedule.
-   - **Audience**: Who is this series for? What transformation should they undergo from Part 1 to the finale?
+## Is it a series?
+Read related work in `research/`, `drafts/` and `content/`, and the active voice profile (`voices/.active`). Say whether the topic needs several parts or one good piece. If it is one piece, tell me and suggest `/brief`.
 
-### Phase 2: Series Architecture
-Design the series arc:
+Propose platform, audience, number of parts and rhythm together, for me to correct in one reply. Prefer fewer parts, and a rhythm I can keep up in a busy month.
 
-1. **Narrative progression**: How does the series build? Options:
-   - **Problem → Solution**: Start with pain, build toward the answer
-   - **Beginner → Advanced**: Gradually increase complexity
-   - **Story arc**: Setup → conflict → resolution across parts
-   - **Framework reveal**: Each part unveils one pillar of a larger framework
+## Shape
+Choose what pulls a reader through: a question answered in stages, a skill built up, a story, or an argument with its objections. Write one sentence on what the reader has at the end that they didn't have at the start.
 
-2. For each part, define:
-   - **Part title** (working title)
-   - **Core thesis** (one sentence)
-   - **Key content** (3-5 bullet points of what this part covers)
-   - **Hook** (how this part opens — must work standalone AND as part of the series)
-   - **Cliffhanger/bridge** (how this part connects to the next — give readers a reason to come back)
-   - **Standalone value** (each part must deliver value even if someone reads only this one)
+For each part:
+- **Title**
+- **Thesis**, one sentence and different from every other part's
+- **Content**: 3-5 points
+- **On its own**: what someone gets if they read only this part
+- **Leads to**: the real question it leaves open. No artificial cliffhangers
+- **Needs**: research, stories or permissions
 
-3. **Series-level elements**:
-   - Recurring format or structural pattern across parts (builds reader familiarity)
-   - Series branding (consistent title format, e.g., "Building in Public, Part 3: ...")
-   - Cross-linking strategy (how earlier parts reference later ones and vice versa)
+Agree a title format, one element that recurs in every part, and how the parts link to each other.
 
-### Phase 3: Content Calendar
-Generate a publishing schedule:
+Check the parts against each other. Merge any two that make the same point, and put the strongest early, since many readers only see the first.
+
+## Schedule
+
 ```markdown
-| Part | Title | Publish Date | Status |
-|------|-------|-------------|--------|
+| Part | Title | Publish date | Status |
+|------|-------|--------------|--------|
 | 1 | ... | YYYY-MM-DD | [ ] |
-| 2 | ... | YYYY-MM-DD | [ ] |
 ```
 
-### Phase 4: Save & Next Steps
-1. Save the series plan to `series/<slug>.md`.
-2. Generate individual brief skeletons in `briefs/` for each part (so `/brief`, `/outline`, and `/draft` can pick them up).
-3. Suggest starting with `/brief` or `/outline` for Part 1.
+Suggest having two parts finished before the first goes out.
+
+## Save
+When I approve, save the plan to `series/<slug>.md` and a short brief for each part to `briefs/`, in the format `/brief` uses, with `series: <slug>` and the part number. Mark the unknowns and don't fill them with guesses. Suggest `/research` or `/outline` for part 1.
