@@ -25,15 +25,17 @@ You don't need every step for every piece. A quick LinkedIn post might just need
 | `/outline` | Content Architect | Build a platform-aware section outline |
 | `/draft` | Writer | Write full long-form content, voice-profile-aware |
 | `/blurb` | Copywriter | Generate short-form posts (X, LinkedIn, Threads) |
-| `/review` | Editor + Tech Reviewer + SEO Advisor | Three-persona review cycle |
+| `/review` | Editor + Fact-checker + Target reader | Three readings, one report |
 | `/revise` | Copy Editor | Interactive revision from review findings |
-| `/headline` | Headline Specialist | Generate and score headline/subject-line variants |
-| `/optimize` | Platform Optimizer | Platform-specific formatting pass |
+| `/headline` | Headline Specialist | Write and rank headline and subject-line variants |
+| `/optimize` | Platform Optimizer | Platform-specific formatting. `/optimize rules` refreshes `platforms.md` |
 | `/voice` | Voice Analyst | Create, analyze, and switch voice profiles |
 | `/reference` | Style Analyst | Load example content for style guidance |
 | `/series` | Content Strategist | Plan multi-part content series |
 | `/repurpose` | Adaptation Specialist | Adapt content across platforms |
 | `/publish` | Publishing Coordinator | Pre-publish checklist and packaging |
+| `/task` | Project Manager | Track the backlog in `TASKS.md` |
+| `/docs` | Technical Writer | Compare documentation with the code, then update it |
 
 ## Directory Conventions
 
@@ -48,6 +50,7 @@ You don't need every step for every piece. A quick LinkedIn post might just need
   - `content/medium/`
   - `content/short-form/`
 - `series/` — Multi-part series plans.
+- `platforms.md` (optional) — Current platform rules. When present, it overrides the defaults in the commands.
 
 ## Voice Profiles
 
@@ -57,7 +60,7 @@ All writing commands respect the active voice profile. A profile defines:
 - Sentence style and hook strategies
 - Links to reference examples
 
-Manage profiles with `/voice create`, `/voice analyze`, `/voice switch`, `/voice list`.
+Manage profiles with `/voice create`, `/voice analyze`, `/voice switch`, `/voice list`, `/voice show`, `/voice test`.
 
 ## Few-Shot References
 
@@ -72,9 +75,9 @@ References are analyzed for style patterns and can be linked to voice profiles. 
 
 | Platform | Format | Typical Length | Key Constraint |
 |---|---|---|---|
-| LinkedIn article | Long-form | 1,200-2,000 words | First 2 lines visible before fold |
-| Substack newsletter | Long-form | 1,500-3,000 words | Subject line + preview text critical |
-| Medium article | Long-form | 1,500-2,500 words | Subtitle matters, 5 tags max |
-| LinkedIn post | Short-form | ~3,000 chars | No outbound links (kills reach) |
+| LinkedIn article | Long-form | 800-2,000 words | First 2 lines visible before fold |
+| Substack newsletter | Long-form | 800-3,000 words | Subject line + preview text critical |
+| Medium article | Long-form | 1,000-2,500 words | Subtitle matters, 5 tags max |
+| LinkedIn post | Short-form | ~3,000 chars | Links cost some reach |
 | X/Twitter | Short-form | 280 chars / thread | Hook tweet is everything |
 | Threads | Short-form | 500 chars | Conversational, casual |

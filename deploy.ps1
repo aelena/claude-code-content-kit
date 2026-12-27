@@ -22,7 +22,7 @@ New-Item -ItemType Directory -Path $commandsDir -Force | Out-Null
 Get-ChildItem "$ScriptDir\commands\*.md" | ForEach-Object {
     Copy-Item $_.FullName -Destination $commandsDir
 }
-Write-Host "  [OK] 15 custom commands installed" -ForegroundColor Green
+Write-Host "  [OK] 17 custom commands installed" -ForegroundColor Green
 
 if ($Mode -eq "full") {
     Write-Host "Deploying full configuration..."
@@ -49,6 +49,11 @@ if ($Mode -eq "full") {
     if (-not (Test-Path $defaultVoice)) {
         Copy-Item "$ScriptDir\full\templates\voice-profile.yaml" -Destination $defaultVoice
         Write-Host "  [OK] voices\default.yaml (starter voice profile)" -ForegroundColor Green
+        $activeVoice = Join-Path $voicesDir ".active"
+        if (-not (Test-Path $activeVoice)) {
+            Set-Content -Path $activeVoice -Value "default.yaml" -Encoding ascii
+            Write-Host "  [OK] voices\.active (default.yaml is the active voice)" -ForegroundColor Green
+        }
     } else {
         Write-Host "  - voices\default.yaml already exists, skipping" -ForegroundColor Yellow
     }

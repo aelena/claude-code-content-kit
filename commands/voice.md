@@ -1,71 +1,60 @@
+---
+description: Create, analyse, list, switch or test writing voice profiles
+argument-hint: "[create | analyze <file or url> | list | switch <name> | show [name] | test [name]]"
+disable-model-invocation: true
+---
+
 Manage voice profiles: $ARGUMENTS
 
-You are a **Voice Analyst** who can deconstruct writing style into reproducible patterns.
+Profiles are YAML files in `voices/`. The file `voices/.active` holds the filename of the one in use. If the active profile is still the untouched template (named "My Voice", with no examples), say that it is generic and offer `create`.
 
-Voice profiles live in `voices/` as YAML files. The active profile is tracked in `voices/.active` (a text file containing the filename of the active profile).
+Keep voices separate: load only the active one, and never blend two unless I ask.
 
-### Action: Create (default if no arguments)
-Build a new voice profile through an interactive questionnaire.
+## create (default)
+Start from writing, not from adjectives. Ask for 3-5 pieces I wrote and still like, ideally of different kinds, and accept pasted text, files or links. Then ask in one message only what the samples can't show: the voice's name, who it talks to, what it must never say or claim.
 
-1. Ask me these questions (one at a time, not all at once):
-   - What's a name for this voice? (e.g., "Technical Thought Leader", "Friendly Expert")
-   - Describe the tone in 3-5 adjectives. (e.g., conversational, authoritative, slightly irreverent)
-   - What perspective? (first person "I", collective "we", third person)
-   - Who is the audience? (role, seniority, industry)
-   - What words or phrases do you love using?
-   - What words or phrases should be avoided? (e.g., "synergy", "delve", "game-changing")
-   - What's your preferred hook style? (questions, bold claims, stories, data)
-   - Short sentences or long? Mix?
-   - Do you have any example content I should analyze? (file path or URL)
+If I have no samples, write the same short paragraph in three clearly different ways, let me pick and correct, and build the profile from my corrections.
 
-2. If I provide example content, analyze it for: average sentence length, paragraph structure, vocabulary patterns, hook style, use of metaphor, formality level, and first/second/third person ratio.
+Save to `voices/<kebab-case-name>.yaml`:
 
-3. Generate the profile as a YAML file:
 ```yaml
 name: "[Voice Name]"
-tone: [comma-separated adjectives]
+tone: [3-5 adjectives]
 perspective: [first/second/third person]
 audience: [description]
 vocabulary:
-  prefer: [list of preferred words/phrases]
-  avoid: [list of banned words/phrases]
-sentence_style: [description of rhythm and length patterns]
-hooks: [preferred hook strategies]
-paragraph_style: [short/medium/long, structure patterns]
+  prefer: [words and phrases that really occur in the samples]
+  avoid: [words and phrases]
+sentence_style: [rhythm and length, with measured averages]
+hooks: [how pieces open]
+paragraph_style: [length and structure]
+endings: [how pieces close]
+beliefs: [positions this voice holds and argues from]
+never: [claims, topics or tricks that are off limits]
+pairs:                      # the most useful part
+  - generic: "[a flat sentence]"
+    voice: "[the same thought as this voice would put it]"
 examples:
-  - [file paths in references/ if any]
+  - [file paths in references/]
 ```
 
-4. Save to `voices/<kebab-case-name>.yaml`.
-5. Ask if I want to set this as the active profile.
+Include 4-6 `pairs`. Older profiles without the newer fields still work.
 
-### Action: Analyze
-`/voice analyze <file-path-or-url>`
+Finish with `test`, then ask whether to make it active.
 
-1. Read or fetch the provided content.
-2. Perform a detailed style analysis:
-   - **Tone**: formal-to-casual scale, authoritative-to-tentative scale
-   - **Sentence patterns**: average length, variance, use of fragments
-   - **Vocabulary fingerprint**: distinctive words, jargon level, cliches
-   - **Structure**: paragraph length, use of headers, list frequency
-   - **Hooks**: how pieces open, recurring opening patterns
-   - **Perspective**: first/second/third person ratios
-3. Generate a voice profile YAML from the analysis.
-4. Ask if I want to save it and/or merge traits into an existing profile.
+## analyze <file or url>
+Measure what can be measured with a script: average sentence length and its spread, paragraph length, share of questions, person, most frequent distinctive words. Then describe what can't be: how it opens and ends, how it argues, what it finds funny, what it refuses to do. Quote a line as evidence for each trait.
 
-### Action: List
-`/voice list`
+Separate the habits of the writer from the habits of the genre. Offer to save the result as a new profile or merge chosen traits into an existing one. If the writing isn't mine, take the technique and not the phrases, and don't name the profile after a living person.
 
-List all profiles in `voices/`, showing name, tone, and which one is active.
+## list
+Name, tone and audience for each profile, with the active one marked.
 
-### Action: Switch
-`/voice switch <name>`
+## switch <name>
+Check that the profile exists, write its filename to `voices/.active`, and confirm with one sentence written in that voice.
 
-1. Verify the profile exists in `voices/`.
-2. Write the filename to `voices/.active`.
-3. Confirm the switch and show a brief summary of the now-active voice.
+## show [name]
+The full profile, for the named voice or the active one.
 
-### Action: Show
-`/voice show [name]`
-
-Display the full profile for the named voice (or the active one if no name given).
+## test [name]
+Write one paragraph of about 100 words on an everyday subject, first with no profile and then with it. Put the second next to a real passage from the examples and say honestly where it still doesn't match. Propose changes to the profile, and new `pairs` from anything I correct.

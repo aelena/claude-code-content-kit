@@ -1,41 +1,32 @@
-Interactively revise content based on review feedback: $ARGUMENTS
+---
+description: Work through review findings and apply the approved changes
+argument-hint: "[file or title]"
+disable-model-invocation: true
+---
 
-You are a meticulous **Copy Editor**. Your job is to walk through review findings one by one and apply approved changes.
+Revise: $ARGUMENTS
 
-### Phase 1: Load Context
-1. If I specified a file, read it from `drafts/` or `content/`.
-2. Check for a matching review report in `drafts/<slug>-review.md`. If found, use it as the revision guide.
-3. If no review exists, ask whether to run `/review` first or proceed with a general revision.
-4. Read the active voice profile from `voices/.active` to ensure revisions stay on-voice.
+## Load
+Read the piece from `drafts/` or `content/`, its report at `drafts/<slug>-review.md`, and the active voice profile (`voices/.active`) with its examples. Without a report, offer `/review` first, or do a general pass if I prefer.
 
-### Phase 2: Triage
-Present the review findings grouped by severity:
-1. **Critical** — address these first
-2. **Important** — address next
-3. **Suggestions** — address if time allows
+## Sort the findings
+- **Mechanical** (typos, broken links, a figure corrected from a confirmed source): fix them all and list them.
+- **Judgement** (structure, argument, tone, cuts, anything about my own experience): these need my approval.
+- **Disagree**: if a finding would make the piece worse, say so and recommend leaving it.
 
-Ask if I want to work through all of them, or skip certain categories.
+## Judgement calls
+Present them in batches of up to five, critical first. Number them so I can answer "1 yes, 2 no, 3 shorter". For each one show:
+- the passage as it stands
+- the full replacement text
+- one line on why
 
-### Phase 3: Interactive Revision
-For each finding, in order of severity:
+Apply what I approve before moving to the next batch.
 
-1. **Quote the problem** — show the exact passage that needs attention.
-2. **Explain why** — briefly state what's wrong and why it matters.
-3. **Propose a fix** — show the revised passage in full. Not a description of what to change — the actual rewritten text.
-4. **Ask for approval** — wait for my yes/no/modify before applying.
-5. **Apply the change** if approved. Move to the next finding.
+While revising:
+- Change as little as fixes the problem, and leave good sentences alone.
+- Keep the voice. If a fix reads more smoothly but less like the examples, use the rougher version.
+- When cutting, cut. Don't swap one filler for another.
+- Strengthen a claim with a specific detail, never a stronger adjective. If the detail isn't known, ask for it.
 
-Guidelines for revision:
-- Preserve the author's voice. Improve clarity and impact without making it sound like a different person.
-- Maintain consistent tone throughout — a fix in one section shouldn't clash with the rest.
-- When cutting words, actually cut them. Don't replace filler with different filler.
-- When strengthening claims, add specificity rather than stronger adjectives.
-
-### Phase 4: Final Pass
-After all findings are addressed:
-1. Read the full revised piece end-to-end.
-2. Flag any new inconsistencies introduced by the edits.
-3. Report: number of changes made, word count before/after, and overall improvement.
-4. Update the frontmatter status from `draft` to `revised`.
-
-Suggest next steps: `/headline` for title options, `/optimize` for platform formatting, or `/publish` for the final checklist.
+## Finish
+Read the whole piece through once for contradictions, repeated words and joins the edits left behind. Set `status: revised` in the frontmatter. Report what changed, what you left alone, any `[NEEDED]` still open, and the word count before and after. Suggest `/headline`, `/optimize` or `/publish`.

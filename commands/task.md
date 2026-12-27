@@ -1,30 +1,27 @@
-Manage the project roadmap in `TASKS.md`. Action: $ARGUMENTS
+---
+description: Track a content or project backlog in TASKS.md
+argument-hint: "[report | create <task> | work <task> | update]"
+disable-model-invocation: true
+---
 
-### Report (Default)
-If no arguments or intent is unclear:
-1. Analyze `TASKS.md` and list all `[ ]` Todo or `[/]` In Progress tasks.
-2. For each, assess **Feasibility** and **Strategic Value**.
-3. Sort by high value and feasibility, suggesting 2-3 top priorities.
-4. Ask if I want to create a new task or work on an existing one.
+Manage the roadmap in `TASKS.md`: $ARGUMENTS
 
-### Create
-Add a new task to `TASKS.md`:
-1. Read `TASKS.md` to understand current structure.
-2. Use the description from arguments, or infer from conversation context.
-3. Add the task with status `[ ]` Todo in the appropriate section.
-4. Follow existing formatting conventions. Verify the file after updating.
+The tasks may be pieces of writing, code or both. Statuses are `[ ]` to do, `[/]` in progress and `[x]` done. Keep the file's existing sections and wording style, and change only the lines the action needs. If the file doesn't exist, offer to create it.
 
-### Work
-Mark a task as In Progress:
-1. Locate the target task in `TASKS.md`.
-2. Update its status to `[/]` In Progress.
-3. If a plan exists for the task, ask me to confirm next steps and start working.
-4. Otherwise, suggest running `/plan` to create a plan first.
+## report (default)
+List open and in-progress tasks. Recommend the two or three to do next, with a line each on the value, the effort and anything blocking them. Point out tasks that look finished, duplicated or no longer relevant. Ask which to start.
 
-### Update
-Synchronize `TASKS.md` with project progress:
-1. Read `TASKS.md`, `CHANGELOG.md`, and recent `journal/` entries.
-2. Analyze uncommitted changes and conversation context.
-3. Mark completed tasks as `[x]` Done, move current work to `[/]` In Progress, add new features if missing.
-4. Update descriptions if implementation differed from the original plan.
-5. Verify the file after updating.
+## create
+Add the task as `[ ]` in the section it belongs to, taken from the arguments or this conversation. Say what "done" means in a few words. If a similar task exists, show it and ask before adding another.
+
+## work
+Mark the task `[/]` and read what relates to it. For a small, clear task, start. For a larger one, or if there is more than one reasonable approach, show a short plan first and wait for my agreement.
+
+## update
+Compare the file with what exists: the `status` in the frontmatter of files in `drafts/` and `content/`, `CHANGELOG.md`, `journal/`, recent commits and uncommitted changes, whichever the project has.
+- Mark `[x]` only where you can point to the evidence, such as a published piece, a commit or a passing test. List the doubtful ones and ask.
+- Move work under way to `[/]`.
+- Add work that was done but never listed.
+- Correct descriptions where the result differs from the plan.
+
+Show the changes as a short list.

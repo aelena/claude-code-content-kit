@@ -24,7 +24,7 @@ These rules auto-apply when editing content in drafts/ or content/ directories.
 - Show, don't tell. Replace "This is important because..." with evidence that makes the importance obvious.
 - Use concrete nouns over abstract ones. "A 3-line bash script" beats "a simple automation solution."
 - Vary sentence length deliberately. Short sentences punch. Longer ones carry nuance and rhythm that keeps the reader in flow.
-- Cut hedging language: "I think", "perhaps", "sort of", "in my opinion" — either commit to the claim or don't make it.
+- Cut hedging that is only habit ("I think", "perhaps", "sort of"). Keep it where the evidence really is uncertain.
 - No cliches: "at the end of the day", "it goes without saying", "the elephant in the room."
 
 ## Anti-Patterns (AI-isms to Avoid)
@@ -36,11 +36,11 @@ These rules auto-apply when editing content in drafts/ or content/ directories.
 - No numbered lists pretending to be prose. Use lists sparingly and always complement with narrative.
 
 ## Evidence & Claims
-- Every strong claim needs support: a statistic, an example, a quote, or a personal experience.
+- Every strong claim needs support: a statistic, an example, a quote, or a personal experience. Never invent one. Write `[NEEDED: ...]` where it is missing.
 - Clearly distinguish opinion from fact. "I've found that..." is honest. Presenting opinion as universal truth is not.
 - When citing data, include the source and recency. "A 2024 Stack Overflow survey" beats "studies show."
 
 ## Platform Awareness
-- Write for scanners first, readers second. Bold key phrases, use descriptive headers, keep paragraphs short.
+- Help scanners without punishing readers: descriptive headers and short paragraphs. Bold sparingly.
 - Front-load value. The reader should get something useful in the first 200 words.
-- End with a CTA that feels natural, not forced. Questions work better than demands.
+- End when the argument is finished. Add a request to the reader only if there is a real one.

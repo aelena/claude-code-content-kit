@@ -1,52 +1,34 @@
-Generate and evaluate headline variants for: $ARGUMENTS
+---
+description: Write and rank headline options that the piece can live up to
+argument-hint: "[draft, title or topic]"
+disable-model-invocation: true
+---
 
-You are a **Headline Specialist** who understands what makes people click, open, and read.
+Write headlines for: $ARGUMENTS
 
-### Phase 1: Context
-1. If I referenced a draft, read it from `drafts/` to understand the content.
-2. Identify the target platform (LinkedIn article, Substack subject line, Medium title+subtitle, X hook tweet).
-3. Identify the primary keyword from the brief in `briefs/` if available.
+## Context
+Read the draft in `drafts/` or `content/`, the brief in `briefs/`, and the active voice profile (`voices/.active`). Before writing any headline, state in one sentence what the piece actually delivers. Every headline has to be true to that sentence.
 
-### Phase 2: Generate Variants
-Produce **8-10 headline variants** using different strategies:
+## Options
+Write 8-10, from several of these directions. Skip any that don't suit the piece:
+- **Plain statement** of the thesis
+- **Direct value**: what the reader will be able to do
+- **Disagreement** with something the audience believes, if the piece argues it
+- **Specific detail**: a number, name or moment taken from the piece
+- **Question** the reader is already asking
+- **Curiosity**: leaves something open, and the piece closes it
 
-**Curiosity Gap** (2 variants)
-- Creates an information gap the reader needs to close.
-- e.g., "The Mistake Senior Engineers Keep Making (That Juniors Don't)"
+Use only figures and claims that appear in the piece. Use the words the audience uses, so a search or a skim finds it.
 
-**Direct Value** (2 variants)
-- States exactly what the reader gets.
-- e.g., "How to Cut Your CI/CD Pipeline Time by 60%"
+## Rank
+Put them in order in a table: headline, what it promises, what could go wrong with it. Judge by three questions. Is the subject clear on its own? Would the right reader care? Will they feel the piece kept its word? Drop anything that would embarrass me if read aloud.
 
-**Contrarian/Provocative** (2 variants)
-- Challenges a common belief.
-- e.g., "Stop Writing Clean Code"
+Recommend one and give the reason.
 
-**Number/List** (1-2 variants)
-- Specific, quantified promise.
-- e.g., "7 Lessons From Scaling to 10M Users on a $500/mo Budget"
+## Adapt the top three
+- **Substack**: subject line of about 40-60 characters, with preview text that adds to it and doesn't repeat it
+- **Medium**: title and subtitle
+- **LinkedIn**: article title, and the first line of the post that shares it
+- **X or Threads**: opening line
 
-**Question** (1-2 variants)
-- Asks something the audience can't ignore.
-- e.g., "Why Is Your Best Engineer Thinking About Leaving?"
-
-### Phase 3: Evaluate Each
-Score every headline on:
-- **Clarity** (1-10): Is the topic immediately obvious?
-- **Curiosity** (1-10): Does it create a need to click?
-- **SEO** (1-10): Does it contain the target keyword naturally?
-- **Platform fit** (1-10): Does it work for the specific platform's format and audience?
-- **Authenticity** (1-10): Does it sound like a real person, not a clickbait factory?
-
-Present as a ranked table.
-
-### Phase 4: Platform-Specific Adaptations
-For the top 3 headlines, also generate:
-- **Substack subject line** version (optimized for email open rates, 40-60 chars)
-- **Substack preview text** (the text below the subject line in inbox, 80-100 chars)
-- **LinkedIn headline** version (what shows in the feed card)
-- **X/Twitter hook** version (first line of a thread or standalone tweet)
-
-### Phase 5: Selection
-Ask which headline I prefer. Save the selection to the draft's frontmatter.
-If the draft doesn't exist yet, note the chosen headline for when `/draft` runs.
+Ask which I prefer. Save it to the draft's frontmatter, or to the brief if there is no draft yet.
